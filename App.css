@@ -1,0 +1,238 @@
+/* Palette: deep-sea navy panels with pink and cyan accents, pixel display font */
+:root {
+  --bg: #121a27;
+  --bg-deep: #0c121c;
+  --panel: #1b2433;
+  --panel-raised: #222c3d;
+  --border: #3a4558;
+  --text: #dbe3ee;
+  --muted: #8a97ab;
+  --pink: #ff6b9a;
+  --red: #e8365d;
+  --cyan: #5ee6e6;
+  --font-pixel: 'Silkscreen', 'Courier New', monospace;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+  color: var(--text);
+  font-family: var(--font-mono);
+}
+
+.App {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+/* ---------- Header / HelloWorld ---------- */
+.app-header {
+  margin-bottom: 32px;
+}
+
+.eyebrow,
+.section-label {
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 8px;
+}
+
+.hello-title {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  color: #fff;
+  margin: 0;
+  /* Pink/cyan offset glow */
+  text-shadow: -2px 0 var(--red), 2px 0 var(--cyan);
+}
+
+/* ---------- Layout ---------- */
+.app-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 24px;
+}
+
+@media (max-width: 720px) {
+  .app-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: var(--panel);
+  border: 2px solid var(--border);
+  padding: 24px;
+}
+
+.section-label {
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 8px;
+  margin-bottom: 20px;
+}
+
+/* ---------- Buttons & inputs ---------- */
+.pixel-btn,
+.btn-pixel {
+  font-family: var(--font-pixel);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: var(--panel-raised);
+  border: 2px solid var(--border);
+  border-radius: 0;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.pixel-btn:hover,
+.btn-pixel:hover,
+.btn-pixel.show,
+.btn-pixel:active {
+  color: var(--pink);
+  border-color: var(--red);
+  background: var(--panel-raised);
+}
+
+.pixel-btn:focus-visible,
+.btn-pixel:focus-visible,
+.pixel-input:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.pixel-btn--accent {
+  color: var(--pink);
+  border-color: var(--red);
+}
+
+.pixel-btn--accent:hover {
+  color: #fff;
+  background: var(--red);
+}
+
+.pixel-input {
+  flex: 1 1 160px;
+  font-family: var(--font-mono);
+  color: var(--text);
+  background: var(--bg-deep);
+  border: 2px solid var(--border);
+  padding: 9px 12px;
+}
+
+.pixel-input::placeholder {
+  color: var(--muted);
+}
+
+/* ---------- Counter ---------- */
+.counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.counter-value {
+  font-family: var(--font-pixel);
+  font-size: 4rem;
+  line-height: 1;
+  color: #fff;
+  margin: 8px 0;
+}
+
+/* ---------- FilteredList ---------- */
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* react-bootstrap dropdown menu, restyled to match */
+.dropdown-menu {
+  background: var(--panel-raised);
+  border: 2px solid var(--border);
+  border-radius: 0;
+  padding: 4px;
+}
+
+.dropdown-item {
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  color: var(--pink);
+  background: var(--panel);
+}
+
+.dropdown-item.active,
+.dropdown-item:active {
+  color: var(--pink);
+  background: var(--bg-deep);
+  outline: 1px solid var(--red);
+}
+
+.result-count {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin: 16px 0 8px;
+}
+
+/* ---------- List ---------- */
+.produce-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 8px;
+}
+
+.produce-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--panel-raised);
+  border: 2px solid var(--border);
+  padding: 12px 14px;
+}
+
+.produce-name {
+  font-weight: 600;
+}
+
+.produce-tag {
+  font-family: var(--font-pixel);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.produce-tag--fruit {
+  color: var(--pink);
+}
+
+.produce-tag--vegetable {
+  color: var(--cyan);
+}
+
+.empty-state {
+  color: var(--muted);
+  border: 2px dashed var(--border);
+  padding: 16px;
+  text-align: center;
+}
